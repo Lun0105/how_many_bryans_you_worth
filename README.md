@@ -53,7 +53,7 @@ npx wrangler pages project create word-revenge --production-branch=main
 npx wrangler pages deploy
 ```
 
-完成後會顯示網址，正式網址是 `https://word-revenge.pages.dev`（名稱依你在第 4 步取的為準）。
+完成後會顯示網址，正式網址是 `https://how-many-bryans-you-worth.pages.dev`（名稱依你在第 4 步取的為準）。
 
 ## Bryan 測完後：設定基準分數
 
