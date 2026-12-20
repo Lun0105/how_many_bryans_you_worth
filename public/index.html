@@ -45,8 +45,10 @@ button{cursor:pointer}
 .stage{position:relative;align-self:end;justify-self:center;width:100%;max-width:560px;aspect-ratio:1/0.92}
 .stage .who{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:74%;object-fit:contain;object-position:bottom right}
 .stage .gauge{position:absolute;left:0;bottom:16px;width:54%}
-.bubble{position:absolute;left:4%;top:4%;max-width:56%;background:#fff8f0;color:#161211;border:3px solid #161211;border-radius:18px;padding:10px 14px;font-weight:900;font-size:clamp(15px,2vw,19px);line-height:1.3;box-shadow:0 5px 0 #161211}
-.bubble::after{content:"";position:absolute;right:-16px;bottom:14px;border:9px solid transparent;border-left:14px solid #161211}
+.bubble{position:absolute;left:2%;top:9%;white-space:nowrap;background:#fff8f0;color:#161211;border:3px solid #161211;border-radius:18px;padding:10px 14px;font-weight:900;font-size:clamp(15px,2vw,19px);line-height:1.3;box-shadow:0 5px 0 #161211}
+.bubble::before,.bubble::after{content:"";position:absolute;top:50%;border-style:solid;border-color:transparent}
+.bubble::before{right:-20px;margin-top:-12px;border-width:12px 0 12px 20px;border-left-color:#161211}
+.bubble::after{right:-13px;margin-top:-8px;border-width:8px 0 8px 16px;border-left-color:#fff8f0}
 .react{position:absolute;right:-8px;bottom:-70px;height:150px;width:auto;pointer-events:none;opacity:0;transform:translateY(20px) scale(.8);transition:opacity .15s,transform .2s cubic-bezier(.2,1.6,.4,1)}
 .react.on{opacity:1;transform:none}
 .qcard{position:relative}
@@ -205,6 +207,7 @@ tr.base td{font-weight:800;background:color-mix(in srgb,var(--red) 12%,transpare
         <button class="go" id="cpRes" type="button">分享成績</button>
         <button class="ghost" id="cpLink" type="button">複製網站連結</button>
         <button class="ghost" id="again" type="button">再玩一次</button>
+        <button class="ghost" id="goHome" type="button">回主畫面（換名字）</button>
       </div>
       <div class="msg" id="rmsg"></div>
       <input class="copybox" id="copybox" readonly hidden aria-label="可手動複製的文字">
@@ -611,6 +614,7 @@ addEventListener('keydown', e => {
   if (k >= 0) { const b = $('opts').children[k]; if (b) answer(+b.dataset.o); }
 });
 $('again').addEventListener('click', () => start(S.name));
+$('goHome').addEventListener('click', () => { show('home'); $('name').value = ''; $('nameErr').textContent = ''; $('rmsg').textContent = ''; $('copybox').hidden = true; renderBoard(); $('name').focus(); });
 $('cpRes').addEventListener('click', async () => {
   const text = shareText();
   if (navigator.share) {
