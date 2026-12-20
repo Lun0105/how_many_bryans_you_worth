@@ -5,7 +5,7 @@ pages_build_output_dir = "./public"
 [[d1_databases]]
 binding = "DB"
 database_name = "word-revenge"
-database_id = "請貼上 wrangler d1 create 給你的 database_id"
+database_id = "a364bbe0-07c1-497a-8d34-ab9dd8a6625d"
 
 [vars]
 # Bryan 測完後，把他的分數填在這裡（例如 "312"），重新部署即可
