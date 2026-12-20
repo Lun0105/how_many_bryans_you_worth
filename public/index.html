@@ -65,7 +65,7 @@ th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 
 td{padding:10px;border-bottom:1px solid var(--line)}
 td.r,th.r{text-align:right}
 tr.me td{background:color-mix(in srgb,var(--yel) 28%,transparent)}
-tr.base td{font-weight:800}
+tr.base td{font-weight:800;background:color-mix(in srgb,var(--red) 12%,transparent)}
 .rk{width:3em;font-family:Anton,sans-serif;font-size:18px}
 .bb{display:flex;align-items:center;gap:8px;justify-content:flex-end}
 .bb i{display:block;height:10px;border-radius:5px;background:var(--red)}
@@ -210,7 +210,7 @@ tr.base td{font-weight:800}
 <script>
 {
 /* ======== 設定 ======== */
-let BASE = null;        // Bryan 的基準分數：由伺服器設定 BRYAN_BASE 提供
+const BASE = null;      // Bryan 的基準分數（1 Bryan），由 Bryan 做完全部 100 題的定標測驗算出
 const LINK = location.origin + '/';
 
 const R = [
@@ -223,80 +223,112 @@ const R = [
 /* 每題：[題目, 正確答案, 誤答1, 誤答2, 誤答3]；選項會在出題時打亂 */
 const Q = {
 v1: [
- ['Please submit your expense report by Friday so it can be ___ for reimbursement.','processed','hesitated','accompanied','inhabited'],
- ['The new branch office is ___ located near the train station, which is convenient for commuters.','conveniently','reluctantly','generously','eagerly'],
- ['All employees must attend the safety ___ on Monday morning.','orientation','ingredient','receipt','warranty'],
- ['The shipment was delayed due to severe weather, but it is expected to ___ tomorrow.','arrive','expire','occupy','retire'],
- ['Customers who are not satisfied may return the item for a full ___ within 30 days.','refund','revenue','reference','reminder'],
- ['Ms. Chen was ___ to regional manager after five years with the company.','promoted','persuaded','proposed','predicted'],
- ['Please keep the receipt as ___ of purchase.','proof','profit','proposal','priority'],
- ['The conference room is currently ___; please use the one on the third floor.','occupied','unemployed','estimated','qualified'],
- ['Our quarterly sales figures ___ expectations by nearly 15 percent.','exceeded','excluded','expired','extracted'],
- ['Applicants should have at least three years of relevant ___ in marketing.','experience','experiment','expenditure','expedition'],
- ['The manager asked us to ___ the meeting until next Tuesday.','postpone','pretend','prevent','precede'],
- ['The company plans to ___ 50 new staff members this year.','hire','lend','attend','invest'],
- ['The warranty ___ all repairs for two years.','covers','recovers','discovers','uncovers'],
- ['Due to high ___, the workshop has been moved to a larger venue.','demand','defect','deposit','delay'],
- ['Please ___ the attached file and let me know if you have any questions.','review','reside','relieve','resign'],
- ['The hotel offers a ___ breakfast to all guests.','complimentary','confidential','comparative','considerate'],
- ['Our office will be closed on Friday in ___ of the national holiday.','observance','obstacle','objection','occupation'],
- ['The contract will be ___ for another year if neither party objects.','renewed','removed','reduced','refused'],
- ['Before signing, please read the terms and ___ carefully.','conditions','conclusions','connections','convictions'],
- ['The CEO will ___ the opening speech at the annual conference.','deliver','derive','deposit','depart']
+ ['The board meeting has been ___ to 3 p.m. because the director\'s flight was delayed.','rescheduled','reimbursed','reinforced','rehearsed'],
+ ['Please ___ the form and return it to the front desk.','complete','compete','complain','comply'],
+ ['Our customer service ___ are available 24 hours a day.','representatives','reputations','revisions','residences'],
+ ['The airline will ___ passengers for any lost luggage.','compensate','complicate','concentrate','contemplate'],
+ ['Due to budget cuts, the department had to ___ its spending.','reduce','reside','relate','remind'],
+ ['All visitors must ___ at the reception desk upon arrival.','register','regret','retire','reflect'],
+ ['The marketing team will ___ a survey to measure customer satisfaction.','conduct','confess','confine','consume'],
+ ['The factory\'s new machines have greatly improved ___.','productivity','proximity','prohibition','probability'],
+ ['Please bring a valid photo ___ to the interview.','identification','installation','imitation','inflation'],
+ ['The hotel is within walking ___ of the convention center.','distance','direction','division','duration'],
+ ['Mr. Wong has ___ his resignation and will leave at the end of the month.','submitted','subtracted','subscribed','substituted'],
+ ['We are pleased to ___ that our new store will open next month.','announce','annoy','adjust','attach'],
+ ['The repair technician will ___ the broken printer this afternoon.','fix','fold','fade','flee'],
+ ['The ___ for submitting applications is June 30.','deadline','headline','guideline','outline'],
+ ['Employees are ___ to a 15-minute break every two hours.','entitled','enclosed','enlarged','enrolled'],
+ ['Please ___ any questions about your invoice to the billing department.','direct','detect','delete','deduct'],
+ ['The company\'s annual ___ rose by 12 percent last year.','revenue','avenue','venue','menu'],
+ ['Attendance at the training session is ___ for all new staff.','mandatory','momentary','migratory','monetary'],
+ ['The package should be ___ to the client by express mail.','shipped','shaped','sheltered','shortened'],
+ ['Ms. Ito will ___ the guests to the meeting room.','escort','export','expire','expose'],
+ ['The new policy will take ___ on January 1.','effect','affect','effort','event'],
+ ['Our technicians are highly ___ and can solve most problems quickly.','skilled','spilled','stilled','scaled'],
+ ['The store offers a 20 percent ___ to members.','discount','disease','dispute','display'],
+ ['Please ___ the meeting room for Thursday afternoon.','reserve','reverse','resemble','resist'],
+ ['The CEO thanked the staff for their hard work and ___.','dedication','deduction','decoration','declaration'],
+ ['The software update will be ___ automatically overnight.','installed','instilled','insulted','inspired'],
+ ['Ticket holders may ___ their seats 30 minutes before the show.','claim','clap','climb','clash'],
+ ['Our sales figures are ___ to improve in the next quarter.','expected','exported','expanded','exposed'],
+ ['Feel free to contact me if you need further ___.','assistance','resistance','existence','insistence'],
+ ['The interview candidates were asked to provide two professional ___.','references','preferences','conferences','inferences']
 ],
 g1: [
- ['The report must be submitted ___ Friday at 5 p.m.','by','since','during','among'],
- ['If the client ___ the proposal, we will begin work next week.','approves','approved','will approve','approving'],
- ['Ms. Park is responsible ___ training all new employees.','for','to','with','of'],
- ['The seminar was so ___ that many attendees asked for a second session.','informative','information','inform','informatively'],
- ['Neither the manager ___ his assistant was available.','nor','or','and','but'],
- ['The new software is easier to use ___ the previous version.','than','then','as','from'],
- ['By the time the guests arrived, the staff ___ the hall.','had decorated','decorates','will decorate','has been decorating'],
- ['Mr. Lee, ___ has worked here for ten years, will lead the project.','who','which','whom','whose'],
- ['Please let me know ___ you need any further assistance.','if','unless','despite','whereas'],
- ['The budget proposal ___ by the board next Monday.','will be reviewed','will review','reviewed','is reviewing']
+ ['The office has been closed ___ last Monday for renovations.','since','during','within','among'],
+ ['Each of the applicants ___ required to submit a portfolio.','is','are','were','be'],
+ ['The training session was ___ useful that we plan to repeat it.','so','such','very','too'],
+ ['The new assistant is very ___ and always finishes tasks on time.','reliable','reliably','reliance','rely'],
+ ['We look forward to ___ with you again.','working','work','worked','have worked'],
+ ['The meeting will start as soon as everyone ___.','arrives','will arrive','arrived','arriving'],
+ ['The documents ___ you requested are attached to this email.','that','what','who','whose'],
+ ['Ms. Lopez has worked at the company ___ fifteen years.','for','since','during','ago'],
+ ['The printer on the second floor is ___ repaired this week.','being','been','be','having'],
+ ['If I ___ more time, I would take the advanced course.','had','have','will have','having'],
+ ['___ the proposal is approved, the project will start in May.','Once','Despite','During','Because of'],
+ ['This is the ___ hotel I have ever stayed in.','most comfortable','more comfortable','comfortable','comfortably'],
+ ['Please contact Mr. Brown, ___ office is on the fifth floor.','whose','who','whom','which'],
+ ['The shipment ___ yesterday, so it should arrive tomorrow.','was sent','sent','has sent','sends'],
+ ['Not only is the new model cheaper, ___ it is also more efficient.','but','and','so','or']
 ],
 v2: [
- ['ubiquitous','present everywhere','rare and valuable','extremely loud','difficult to define'],
- ['mitigate','make less severe','bring to light','divide evenly','make worse'],
- ['ephemeral','lasting a very short time','widely accepted','deeply rooted','extremely thin'],
- ['scrutinize','examine closely','ignore completely','praise publicly','summarize briefly'],
- ['pragmatic','dealing with things in a practical way','guided by ideals rather than reality','extremely talkative','easily offended'],
- ['corroborate','confirm with evidence','contradict','work together','gradually wear away'],
- ['exacerbate','make a problem worse','overstate','remove completely','calm down'],
- ['inevitable','certain to happen','impossible to measure','easy to forget','not yet decided'],
- ['ambiguous','open to more than one interpretation','strongly ambitious','openly hostile','clearly stated'],
- ['meticulous','showing great attention to detail','careless','extremely fast','secretive'],
- ['alleviate','relieve pain or difficulty','raise to a higher position','accuse formally','postpone'],
- ['proliferate','increase rapidly in number','forbid','predict','decline'],
- ['tentative','not certain or fixed','paying close attention','extremely tense','permanent'],
- ['conspicuous','clearly visible','suspicious','cautious','hidden'],
- ['deteriorate','become progressively worse','decide firmly','improve steadily','prevent'],
- ['benevolent','kind and well-meaning','cruel and harsh','easily fooled','financially wealthy'],
- ['plausible','seemingly reasonable or believable','worthy of praise','easily bent','absurd'],
- ['empirical','based on observation or experiment','relating to an empire','purely theoretical','emotional'],
- ['coherent','logical and consistent','confused and disorganized','temporary','unrelated'],
- ['discrepancy','a difference between things that should match','a careful choice','a secret meeting','a sudden decline'],
- ['candid','frank and honest','sweet-tasting','hidden from view','carefully planned'],
- ['paradigm','a typical model or pattern','a statement that contradicts itself','a minor detail','a written regulation'],
- ['substantiate','provide evidence to support','substitute','weaken','understate'],
- ['obsolete','no longer in use','very large','required','ambiguous']
+ ['arbitrary','based on random choice rather than reason','required by law','carefully calculated','extremely ancient'],
+ ['inherent','existing as a natural, permanent part','added later from outside','easily removed','openly hostile'],
+ ['ambivalent','having mixed or contradictory feelings','strongly determined','physically strong','well-traveled'],
+ ['compelling','powerfully convincing','boring and repetitive','overly complicated','only temporary'],
+ ['concise','brief and clearly expressed','extremely long','poorly organized','widely known'],
+ ['diligent','showing careful and persistent effort','lazy','naturally intelligent','dangerous'],
+ ['feasible','possible to carry out','pleasant to taste','against the law','already finished'],
+ ['hypothesis','a proposed explanation to be tested','a proven fact','a medical treatment','a summary of results'],
+ ['infer','to conclude from evidence','to make worse','to insert','to deny'],
+ ['lucrative','producing a lot of profit','clear and easy to understand','funny','dangerous'],
+ ['negligible','so small it is not worth considering','careless','extremely important','forbidden'],
+ ['obscure','not well known or hard to understand','clearly visible','very popular','brightly colored'],
+ ['prevalent','widespread at a particular time or place','rare','prevented','ancient'],
+ ['resilient','able to recover quickly from difficulties','easily damaged','extremely quiet','very expensive'],
+ ['sporadic','occurring at irregular intervals','constant','spoken aloud','related to sports'],
+ ['stringent','strict and demanding','relaxed and flexible','pleasant-smelling','brief'],
+ ['superficial','existing only on the surface; not thorough','extraordinary','superior in quality','underground'],
+ ['undermine','weaken gradually','strengthen','underline','overestimate'],
+ ['viable','capable of working successfully','visible','violent','very old'],
+ ['advocate','publicly recommend or support','strongly oppose','avoid','delay'],
+ ['allocate','distribute for a particular purpose','locate exactly','remove permanently','speak loudly'],
+ ['comprehensive','including all or nearly all elements','easy to understand','extremely expensive','partial'],
+ ['contemplate','think deeply about','ignore','compete with','complain about'],
+ ['deplete','use up the supply of','fill completely','describe in detail','remove from office'],
+ ['elicit','draw out a response or information','illegal','delete','elevate'],
+ ['explicit','stated clearly and directly','implied but not stated','explosive','exceptional'],
+ ['fluctuate','rise and fall irregularly','flow smoothly','float on water','remain fixed'],
+ ['integrity','honesty and strong moral principles','great intelligence','physical strength','a large amount of money'],
+ ['reconcile','restore friendly relations','remember clearly','refuse firmly','reduce in size'],
+ ['scarce','in short supply','frightening','plentiful','very old'],
+ ['skeptical','doubtful','skillful','cheerful','careless'],
+ ['tangible','able to be touched; real','tangled','temporary','imaginary'],
+ ['unprecedented','never done or known before','not prepared','extremely common','predictable'],
+ ['vulnerable','exposed to being harmed','valuable','powerful','visible'],
+ ['accumulate','gather or build up over time','accuse','accelerate','scatter']
 ],
 g2: [
- ['Not only ___ the deadline, but she also exceeded the targets.','did she meet','she met','she did meet','met she'],
- ['Had I known about the traffic, I ___ earlier.','would have left','would leave','had left','will leave'],
- ['The number of international students ___ increased significantly over the past decade.','has','have','are','were'],
- ['Rarely ___ such a comprehensive study of urban poverty.','has the government commissioned','the government has commissioned','commissioned the government','has commissioned the government'],
- ['___ the heavy rain, the match went ahead as planned.','Despite','Although','However','Unless'],
- ['The professor, along with her students, ___ attending the conference.','is','are','were','have'],
- ['Scarcely had the lecture begun ___ the fire alarm went off.','when','than','then','that'],
- ['She suggested ___ the meeting to a later date.','moving','to move','move','moved'],
- ['The findings, ___ were published last year, challenged earlier theories.','which','that','what','whom'],
- ['Were the government to raise taxes, consumer spending ___ likely decline.','would','will','is','has'],
- ['Hardly ___ the room when the phone rang.','had he entered','he had entered','did he entered','he entered'],
- ['The more you read, the ___ you become.','more fluent','most fluent','fluent','fluently'],
- ['___ in 1998, the company now employs over 5,000 people.','Founded','Founding','Having founded','It was founded'],
- ['Only after the results were announced ___ how close the race had been.','did we realize','we realized','we did realize','realized we']
+ ['Under no circumstances ___ leave the building during the drill.','should employees','employees should','should not employees','employees must'],
+ ['If she had taken the job, she ___ in London now.','would be living','would have lived','will live','had lived'],
+ ['It is high time we ___ a decision.','made','make','will make','have made'],
+ ['I\'d rather you ___ anyone about this yet.','didn\'t tell','don\'t tell','not tell','won\'t tell'],
+ ['So complex ___ that few people understood it.','was the theory','the theory was','the theory is','was theory'],
+ ['The bridge, ___ in 1890, is still in use today.','built','building','was built','to build'],
+ ['Little ___ that the decision would change her life.','did she know','she knew','she did know','knew she'],
+ ['She ___ for the company for ten years by the time she retires next month.','will have worked','will work','has worked','worked'],
+ ['Provided that the funding ___ approved, construction will begin in spring.','is','will be','would be','was'],
+ ['The researcher denied ___ the data.','having falsified','to falsify','falsify','falsified'],
+ ['Such ___ the demand that tickets sold out within minutes.','was','were','is being','has'],
+ ['The professor insisted ___ the essay again.','on my rewriting','me to rewrite','that I rewriting','for rewriting'],
+ ['Neither the students nor the teacher ___ aware of the change.','was','were','have been','being'],
+ ['Had it not been for your help, we ___ the deadline.','would have missed','would miss','had missed','will miss'],
+ ['The committee is composed ___ five senior members.','of','from','by','with'],
+ ['Not until the results were published ___ the scale of the problem.','did people realize','people realized','people did realize','realized people'],
+ ['This is the town ___ I spent my childhood.','where','which','that','what'],
+ ['The manager, together with two assistants, ___ expected to attend.','is','are','were','have been'],
+ ['You ___ have told me earlier; now it\'s too late to change the booking.','should','will','can','are'],
+ ['Whatever ___, don\'t open the door.','happens','happen','will happen','happening']
 ]
 };
 
@@ -498,13 +530,16 @@ function renderBoard() {
     for (const [n, s] of Object.entries(best)) { const k = n.toLowerCase(); if (!by.has(k) || by.get(k).score < s) by.set(k, {name: n, score: s}); }
   }
   const rows = [...by.values()].sort((a, b) => b.score - a.score).slice(0, 30);
+  if (BASE) rows.push({name: 'Bryan（基準）', score: BASE, bench: true});
+  rows.sort((a, b) => b.score - a.score || (a.bench ? -1 : 1));
   const top = rows.length ? rows[0].score : 1;
-  $('btbody').innerHTML = rows.length ? rows.map((r, i) => {
+  let rank = 0;
+  $('btbody').innerHTML = rows.length ? rows.map(r => {
     const b = BASE ? r.score / BASE : null;
-    const isBase = BASE && r.name.toLowerCase() === 'bryan';
-    return `<tr class="${r.name.toLowerCase() === me ? 'me' : ''}${isBase ? ' base' : ''}"><td class="rk">${i + 1}</td><td>${esc(r.name)}</td><td class="r num">${r.score}</td><td class="r"><span class="bb"><i style="width:${Math.round(r.score / top * 60)}px"></i><span class="num">${b ? fmtB(b) : '—'}</span></span></td></tr>`;
+    const cls = r.bench ? 'base' : (r.name.toLowerCase() === me ? 'me' : '');
+    return `<tr class="${cls}"><td class="rk">${r.bench ? 'B' : ++rank}</td><td>${esc(r.name)}</td><td class="r num">${r.bench ? r.score.toFixed(1) : r.score}</td><td class="r"><span class="bb"><i style="width:${Math.round(r.score / top * 60)}px"></i><span class="num">${b ? fmtB(b) : '—'}</span></span></td></tr>`;
   }).join('') : '<tr><td colspan="4" style="color:var(--mute)">還沒有人挑戰，搶第一個吧！</td></tr>';
-  $('bnote').textContent = dbState === 'ok' ? '每人取最高分 · 每 30 秒更新' + (BASE ? ` · 1 Bryan = ${BASE} 分` : ' · Bryan 基準校正中')
+  $('bnote').textContent = dbState === 'ok' ? '每人取最高分 · 每 30 秒更新' + (BASE ? ` · 1 Bryan = ${BASE.toFixed(1)} 分` : ' · Bryan 基準校正中')
     : dbState === 'wait' ? '連線中…' : '排行榜目前無法連線，以下只顯示這台裝置上的成績';
 }
 
@@ -514,11 +549,7 @@ async function load() {
     if (!r.ok) throw new Error(r.status);
     const d = await r.json();
     board = Array.isArray(d.rows) ? d.rows : [];
-    const nb = Number(d.base) > 0 ? Number(d.base) : null;
-    const changed = nb !== BASE;
-    BASE = nb;
     dbState = 'ok';
-    if (changed && S.scr === 'result') renderResult();
   } catch (e) {
     if (dbState !== 'ok') dbState = 'off';
   }

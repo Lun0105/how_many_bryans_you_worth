@@ -1,4 +1,4 @@
-# 英文單字復仇戰：部署到 Cloudflare
+# 英文單字復仇戰：你等於幾個 Bryan？
 
 網頁放在 Cloudflare Pages，排行榜存在 Cloudflare D1，任何人都不用登入就能玩、能上榜。
 
@@ -7,67 +7,35 @@ how_many_bryans_you_worth/
 ├─ public/index.html        遊戲本體（題庫、計分、畫面）
 ├─ functions/api/scores.js  排行榜 API（GET 讀榜、POST 寫入成績）
 ├─ schema.sql               D1 資料表
-└─ wrangler.toml            Cloudflare 設定（資料庫 ID、Bryan 基準分數）
+└─ wrangler.toml            Cloudflare 設定（專案名稱、資料庫 ID）
 ```
 
-## 事前準備
+正式網址：https://how-many-bryans-you-worth.pages.dev
 
-- Node.js **22.19 以上**（用 `node -v` 檢查）
-- 在專案資料夾裡打開終端機，以下指令都在這裡執行
+## 部署方式
 
-## 部署步驟（只需做一次）
+這個 repo 已連動 Cloudflare Pages：推到 `main` 會自動部署正式網站，推到其他分支會產生預覽網址。
 
-**1. 登入 Cloudflare**（會開瀏覽器讓你授權）
+Cloudflare 上的設定（已完成，僅供參考）：
 
-```bash
-npx wrangler login
-```
+| 項目 | 設定 |
+|---|---|
+| Pages 專案 | `how-many-bryans-you-worth`，生產分支 `main`，框架預設 None，組建命令留空，輸出目錄 `public` |
+| D1 資料庫 | `word-revenge`，資料表由 `schema.sql` 建立 |
+| 綁定 | 由 `wrangler.toml` 設定（`DB` → `word-revenge`），後台只能看、不能改 |
 
-**2. 建立 D1 資料庫**
+## Bryan 基準分數
 
-```bash
-npx wrangler d1 create word-revenge --location=apac
-```
+1 Bryan 的分數寫死在 `public/index.html` 的 `const BASE = ...;` 這一行。它是 Bryan 在 claude.ai 的定標頁把 100 題全部做完後算出來的：
 
-指令會印出一段設定，裡面有一行 `database_id = "xxxxxxxx-..."`。把這串 ID 貼進 `wrangler.toml`，取代「請貼上 wrangler d1 create 給你的 database_id」。
+> 1 Bryan = Σ（每回合平均每題得分 × 正式版該回合抽的題數）
+> = TOEIC 單字平均 × 8 + TOEIC 文法平均 × 4 + IELTS／TOEFL 單字平均 × 9 + 進階文法平均 × 4
 
-如果它問你要不要自動加進設定檔，選 **No**：`wrangler.toml` 已經寫好這段設定，自動加會多出重複的一段。`--location=apac` 讓資料庫放在亞太區，台灣連線比較快。
-
-**3. 建立資料表**
-
-```bash
-npx wrangler d1 execute word-revenge --remote --file=schema.sql
-```
-
-**4. 建立 Pages 專案**
-
-```bash
-npx wrangler pages project create word-revenge --production-branch=main
-```
-
-如果 `word-revenge` 這個名稱已經被用過，換一個名稱，同時把 `wrangler.toml` 第一行的 `name` 改成一樣的名稱。
-
-**5. 部署**
-
-```bash
-npx wrangler pages deploy
-```
-
-完成後會顯示網址，正式網址是 `https://how-many-bryans-you-worth.pages.dev`（名稱依你在第 4 步取的為準）。
-
-## Bryan 測完後：設定基準分數
-
-1. Bryan 用正式網址玩一次，看結果頁顯示的分數（例如 312）。
-2. 打開 `wrangler.toml`，把 `BRYAN_BASE = ""` 改成 `BRYAN_BASE = "312"`。
-3. 重新部署：
-
-```bash
-npx wrangler pages deploy
-```
-
-之後所有人的成績都會換算成「幾個 Bryan」，排行榜舊的成績也會自動換算。
+也就是 Bryan「平均考一場 25 題正式版」的預期分數。排行榜會固定顯示一列「Bryan（基準）」。
 
 ## 常用維護指令
+
+以下指令需要 Node.js 22.19 以上，第一次使用先執行 `npx wrangler login`。也可以在 Cloudflare 後台的 D1 資料庫 → Console 直接執行引號裡的 SQL。
 
 查看最近的成績：
 

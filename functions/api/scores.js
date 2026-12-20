@@ -1,5 +1,5 @@
 // 排行榜 API（Cloudflare Pages Functions + D1）
-// GET  /api/scores  → { base, rows: [{ name, score }] }（每個名字取最高分，前 30 名）
+// GET  /api/scores  → { rows: [{ name, score }] }（每個名字取最高分，前 30 名）
 // POST /api/scores  → 寫入一筆成績 { name, score, correct, total, sec }
 
 const TOTAL_Q = 25;
@@ -24,8 +24,7 @@ export async function onRequestGet({ env }) {
       ORDER BY score DESC
       LIMIT 30`
   ).all();
-  const base = Number(env.BRYAN_BASE);
-  return json({ base: base > 0 ? base : null, rows: results });
+  return json({ rows: results });
 }
 
 export async function onRequestPost({ request, env }) {
