@@ -6,6 +6,11 @@
 <title>英文單字復仇戰</title>
 <meta name="description" content="英文單字 × 文法 25 題挑戰，看看你等於幾個 Bryan。">
 <meta property="og:title" content="英文單字復仇戰：你等於幾個 Bryan？">
+<meta property="og:description" content="TOEIC 到 IELTS／TOEFL，25 題英文單字 × 文法挑戰。">
+<meta property="og:image" content="https://how-many-bryans-you-worth.pages.dev/img/og.png">
+<meta property="og:url" content="https://how-many-bryans-you-worth.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/bryan-face.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -29,13 +34,23 @@ button{cursor:pointer}
 .bar{background:var(--red);color:var(--on);border-bottom:2px solid var(--redd)}
 .bar .wrap{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-family:"Noto Sans TC",sans-serif;font-size:18px;margin-right:auto}
-.logo i{display:grid;place-items:center;width:34px;height:34px;background:var(--yel);color:#161211;border-radius:8px;font:400 20px Anton,sans-serif;font-style:normal;transform:rotate(-6deg)}
+.logo img{width:38px;height:38px;border-radius:50%;border:3px solid #161211;background:var(--yel);transform:rotate(-6deg)}
 .lnk{background:none;border:2px solid rgba(255,248,240,.5);color:var(--on);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
 .lnk:hover{border-color:var(--on)}
 
 /* hero */
-.hero{background:var(--red);color:var(--on);padding:40px 0 48px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
+.hero{background:var(--red);color:var(--on);padding:40px 0 0}
+.hero .wrap>div:first-child{padding-bottom:44px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:end}
+.stage{position:relative;align-self:end;justify-self:center;width:100%;max-width:560px;aspect-ratio:1/0.92}
+.stage .who{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:74%;object-fit:contain;object-position:bottom right}
+.stage .gauge{position:absolute;left:0;bottom:16px;width:54%}
+.bubble{position:absolute;left:4%;top:4%;max-width:56%;background:#fff8f0;color:#161211;border:3px solid #161211;border-radius:18px;padding:10px 14px;font-weight:900;font-size:clamp(15px,2vw,19px);line-height:1.3;box-shadow:0 5px 0 #161211}
+.bubble::after{content:"";position:absolute;right:-16px;bottom:14px;border:9px solid transparent;border-left:14px solid #161211}
+.react{position:absolute;right:-8px;bottom:-70px;height:150px;width:auto;pointer-events:none;opacity:0;transform:translateY(20px) scale(.8);transition:opacity .15s,transform .2s cubic-bezier(.2,1.6,.4,1)}
+.react.on{opacity:1;transform:none}
+.qcard{position:relative}
+.ava{width:28px;height:28px;border-radius:50%;vertical-align:middle;margin-right:8px;border:2px solid var(--ink)}
 .hero h1{font-size:clamp(36px,6vw,58px)}
 .hero h1 span{display:block;font-size:.55em;margin-top:12px;font-weight:700;opacity:.92}
 .hero p{max-width:34em;margin:18px 0 22px;font-size:17px;opacity:.95}
@@ -97,8 +112,9 @@ tr.base td{font-weight:800;background:color-mix(in srgb,var(--red) 12%,transpare
 .hint{text-align:center;font-size:13px;opacity:.85;margin-top:18px}
 
 /* result */
-.res{background:var(--red);color:var(--on);padding:32px 0 40px}
-.res .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.res{background:var(--red);color:var(--on);padding:32px 0 0}
+.res .wrap>div:first-child{padding-bottom:40px}
+.res .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end}
 .big{font-size:clamp(40px,7vw,72px)}
 .big .num{font-size:1.25em;color:var(--yel)}
 .verdict{font-size:20px;font-weight:800;margin:12px 0 4px}
@@ -124,7 +140,7 @@ tr.base td{font-weight:800;background:color-mix(in srgb,var(--red) 12%,transpare
 
 @media(max-width:760px){
 .hero .wrap,.res .wrap,.split{grid-template-columns:minmax(0,1fr)}
-.hero{padding-top:28px}.gauge{max-width:440px}
+.hero{padding-top:28px}.stage{max-width:440px}.stage .gauge{width:58%}.react{height:120px;bottom:-62px}
 .rounds{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opts{grid-template-columns:minmax(0,1fr)}
 .qcard{padding:18px}
@@ -134,7 +150,7 @@ tr.base td{font-weight:800;background:color-mix(in srgb,var(--red) 12%,transpare
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <div class="logo"><i>B</i>英文單字復仇戰</div>
+  <div class="logo"><img src="img/bryan-face.webp" alt="">英文單字復仇戰</div>
   <button class="lnk" id="toBoard" type="button">排行榜</button>
 </div></header>
 
@@ -151,7 +167,11 @@ tr.base td{font-weight:800;background:color-mix(in srgb,var(--red) 12%,transpare
       </form>
       <div class="err" id="nameErr"></div>
     </div>
-    <svg class="gauge" id="g1" viewBox="0 -24 400 274" role="img" aria-label="Bryan 計量表"></svg>
+    <div class="stage">
+      <img class="who" src="img/bryan-peace.webp" alt="Bryan 比 YA">
+      <div class="bubble">來啊，看你是幾個我</div>
+      <svg class="gauge" id="g1" viewBox="0 -24 400 274" role="img" aria-label="Bryan 計量表"></svg>
+    </div>
   </div></section>
   <div class="wrap">
     <div class="rounds" id="rounds"></div>
@@ -163,6 +183,7 @@ tr.base td{font-weight:800;background:color-mix(in srgb,var(--red) 12%,transpare
   <div class="qtop"><b id="qround"></b><span><span class="num" id="qscore">0</span> 分</span></div>
   <div class="prog" id="prog"></div>
   <div class="qcard">
+    <img class="react" id="react" alt="">
     <div class="timer"><i id="tbar"></i></div>
     <div class="qtag" id="qtag"></div>
     <div id="qbody"></div>
@@ -188,7 +209,11 @@ tr.base td{font-weight:800;background:color-mix(in srgb,var(--red) 12%,transpare
       <div class="msg" id="rmsg"></div>
       <input class="copybox" id="copybox" readonly hidden aria-label="可手動複製的文字">
     </div>
-    <svg class="gauge" id="g2" viewBox="0 -24 400 274" role="img" aria-label="你的 Bryan 指數"></svg>
+    <div class="stage">
+      <img class="who" id="rwho" src="img/bryan-thumb.webp" alt="Bryan 的反應">
+      <div class="bubble" id="rbubble"></div>
+      <svg class="gauge" id="g2" viewBox="0 -24 400 274" role="img" aria-label="你的 Bryan 指數"></svg>
+    </div>
   </div></section>
   <div class="wrap split">
     <div><h3>各回合正確率</h3><div id="rbars"></div></div>
@@ -403,6 +428,7 @@ function ask() {
     : `<p class="qtext">${esc(d[0]).replace('___', '<span class="blank"></span>')}</p>`;
   $('opts').innerHTML = q.ord.map((o, k) => `<button class="opt" type="button" data-o="${o}"><kbd>${k + 1}</kbd><span>${esc(d[o + 1])}</span></button>`).join('');
   $('fb').textContent = ''; $('fb').className = 'fb';
+  $('react').className = 'react';
   t0 = performance.now();
   cancelAnimationFrame(timer);
   const tick = () => {
@@ -430,6 +456,10 @@ function answer(o) {
   const fb = $('fb');
   fb.className = 'fb ' + (c ? 'ok' : 'no');
   fb.textContent = c ? `答對！+${p}` : (o < 0 ? '時間到！' : '答錯了');
+  const rx = $('react');
+  rx.src = c ? 'img/bryan-ok.webp' : 'img/bryan-no.webp';
+  rx.alt = c ? 'Bryan 比圈' : 'Bryan 比叉';
+  rx.className = 'react on';
   $('qscore').textContent = S.ans.reduce((s, a) => s + a.p, 0);
   setTimeout(() => { S.i++; if (S.i >= S.qs.length) finish(); else ask(); }, c ? 650 : 1300);
 }
@@ -455,6 +485,13 @@ function verdict(b) {
   return 'Bryan 完勝，再來一次吧';
 }
 
+const REACT = [
+  [1.1, 'bryan-sad', 'Bryan 崩潰中', '不可能……再一場！'],
+  [0.95, 'bryan-thumb', 'Bryan 比讚', '還不錯嘛，跟我差不多'],
+  [0, 'bryan-peace', 'Bryan 得意', '還差得遠呢']
+];
+function setReact(img, alt, text) { $('rwho').src = 'img/' + img + '.webp'; $('rwho').alt = alt; $('rbubble').textContent = text; }
+
 function renderResult() {
   const t = totals();
   $('rname').textContent = S.name + ' 的成績';
@@ -462,10 +499,13 @@ function renderResult() {
     const b = t.score / BASE;
     $('rbig').innerHTML = `你 = <span class="num">${fmtB(b)}</span> 個 Bryan`;
     $('rverdict').textContent = verdict(b);
+    const [, img, alt, text] = REACT.find(x => b >= x[0]);
+    setReact(img, alt, text);
     requestAnimationFrame(() => setNeedle('rneedle', b));
   } else {
     $('rbig').innerHTML = `<span class="num">${t.score}</span> 分`;
-    $('rverdict').textContent = 'Bryan 基準校正中：這次的分數就是基準候選';
+    $('rverdict').textContent = 'Bryan 正在定標中，基準分數出爐後就能換算';
+    setReact('bryan-thumb', 'Bryan 比讚', '等我定標完再來比');
     requestAnimationFrame(() => setNeedle('rneedle', 1));
   }
   $('rstats').innerHTML = [
@@ -537,7 +577,7 @@ function renderBoard() {
   $('btbody').innerHTML = rows.length ? rows.map(r => {
     const b = BASE ? r.score / BASE : null;
     const cls = r.bench ? 'base' : (r.name.toLowerCase() === me ? 'me' : '');
-    return `<tr class="${cls}"><td class="rk">${r.bench ? 'B' : ++rank}</td><td>${esc(r.name)}</td><td class="r num">${r.bench ? r.score.toFixed(1) : r.score}</td><td class="r"><span class="bb"><i style="width:${Math.round(r.score / top * 60)}px"></i><span class="num">${b ? fmtB(b) : '—'}</span></span></td></tr>`;
+    return `<tr class="${cls}"><td class="rk">${r.bench ? 'B' : ++rank}</td><td>${r.bench ? '<img class="ava" src="img/bryan-face.webp" alt="">' : ''}${esc(r.name)}</td><td class="r num">${r.bench ? r.score.toFixed(1) : r.score}</td><td class="r"><span class="bb"><i style="width:${Math.round(r.score / top * 60)}px"></i><span class="num">${b ? fmtB(b) : '—'}</span></span></td></tr>`;
   }).join('') : '<tr><td colspan="4" style="color:var(--mute)">還沒有人挑戰，搶第一個吧！</td></tr>';
   $('bnote').textContent = dbState === 'ok' ? '每人取最高分 · 每 30 秒更新' + (BASE ? ` · 1 Bryan = ${BASE.toFixed(1)} 分` : ' · Bryan 基準校正中')
     : dbState === 'wait' ? '連線中…' : '排行榜目前無法連線，以下只顯示這台裝置上的成績';
@@ -583,6 +623,7 @@ $('cpLink').addEventListener('click', () => copy(LINK, '網站連結已複製'))
 $('toBoard').addEventListener('click', () => $('boardSec').scrollIntoView({behavior: 'smooth'}));
 
 /* ======== 啟動 ======== */
+['bryan-ok', 'bryan-no', 'bryan-sad', 'bryan-thumb'].forEach(n => { const i = new Image(); i.src = 'img/' + n + '.webp'; });
 gauge($('g1'), 'needle');
 gauge($('g2'), 'rneedle');
 $('rounds').innerHTML = R.map(r => `<div class="rd"><b>${r.short}</b><small>${r.n} 題 · 每題 ${r.lim} 秒 · ${r.pts} 分起</small><div class="lv"><i style="width:${r.lv}%"></i></div></div>`).join('');
