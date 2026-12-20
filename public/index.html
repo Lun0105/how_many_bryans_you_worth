@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英文單字復仇戰</title>
+<meta name="description" content="英文單字 × 文法 25 題挑戰，看看你等於幾個 Bryan。">
+<meta property="og:title" content="英文單字復仇戰：你等於幾個 Bryan？">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#140d0c);--ink:light-dark(#161211,#f4eee9);--mute:light-dark(#6b625d,#b4a8a2);
+--red:light-dark(#e0342a,#8c1c15);--redd:light-dark(#b8241b,#6a130e);--on:#fff8f0;
+--card:light-dark(#ffffff,#211715);--line:light-dark(#e8e1db,#3b2b28);--soft:light-dark(#f6f1ed,#1b1311);
+--yel:#ffc933;--ok:light-dark(#178a4a,#3fcf7f);--bad:light-dark(#d12a20,#ff6b5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Sans TC",Inter,sans-serif;font-weight:900;line-height:1.05;margin:0}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.num{font-family:Anton,Inter,sans-serif;font-weight:400;letter-spacing:.01em}
+
+/* top bar */
+.bar{background:var(--red);color:var(--on);border-bottom:2px solid var(--redd)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:56px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-family:"Noto Sans TC",sans-serif;font-size:18px;margin-right:auto}
+.logo i{display:grid;place-items:center;width:34px;height:34px;background:var(--yel);color:#161211;border-radius:8px;font:400 20px Anton,sans-serif;font-style:normal;transform:rotate(-6deg)}
+.lnk{background:none;border:2px solid rgba(255,248,240,.5);color:var(--on);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+.lnk:hover{border-color:var(--on)}
+
+/* hero */
+.hero{background:var(--red);color:var(--on);padding:40px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,58px)}
+.hero h1 span{display:block;font-size:.55em;margin-top:12px;font-weight:700;opacity:.92}
+.hero p{max-width:34em;margin:18px 0 22px;font-size:17px;opacity:.95}
+form.join{display:flex;gap:10px;flex-wrap:wrap;max-width:460px}
+form.join input{flex:1 1 200px;font-size:17px;padding:12px 16px;min-height:52px;border-radius:12px;border:3px solid #161211;background:#fff8f0;color:#161211}
+.go{background:var(--yel);color:#161211;border:3px solid #161211;border-radius:12px;padding:12px 22px;min-height:52px;font-weight:900;font-size:17px;box-shadow:0 5px 0 #161211;transition:transform .08s,box-shadow .08s}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #161211}
+.err{min-height:22px;font-size:14px;margin-top:8px;font-weight:600}
+.gauge{width:100%;max-width:560px;justify-self:center;display:block}
+.gauge text{font-family:Anton,sans-serif}
+#needle,#rneedle{transition:transform 1.4s cubic-bezier(.2,1.4,.4,1)}
+
+/* rounds strip */
+.rounds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:28px 0 8px}
+.rd{border-top:6px solid var(--red);padding-top:10px}
+.rd b{display:block;font-size:15px}
+.rd small{color:var(--mute);font-size:14px}
+.rd .lv{height:8px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+.rd .lv i{display:block;height:100%;background:var(--ink)}
+
+/* board */
+section.board{padding:28px 0 56px}
+.board h2{font-size:30px;margin-bottom:6px}
+.board .note{color:var(--mute);font-size:14px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:10px;border-bottom:1px solid var(--line)}
+td.r,th.r{text-align:right}
+tr.me td{background:color-mix(in srgb,var(--yel) 28%,transparent)}
+tr.base td{font-weight:800}
+.rk{width:3em;font-family:Anton,sans-serif;font-size:18px}
+.bb{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.bb i{display:block;height:10px;border-radius:5px;background:var(--red)}
+
+/* quiz */
+.quiz{background:var(--red);min-height:calc(100vh - 56px);padding:22px 0 40px;color:var(--on)}
+.qtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.qtop b{font-size:17px}
+.qtop .num{font-size:22px}
+.prog{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;margin-bottom:16px}
+.prog i{height:8px;border-radius:2px;background:rgba(255,248,240,.28)}
+.prog i.ok{background:var(--yel)}.prog i.no{background:#161211}.prog i.cur{background:var(--on)}
+.qcard{background:var(--card);color:var(--ink);border-radius:18px;padding:22px;border:3px solid #161211;box-shadow:0 8px 0 #161211;max-width:820px;margin:0 auto}
+.timer{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:18px}
+.timer i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left}
+.qtag{font-size:13px;font-weight:700;color:var(--mute);margin-bottom:8px}
+.qtext{font-size:clamp(19px,2.6vw,24px);line-height:1.45;font-weight:600;margin:0 0 20px}
+.qword{font:400 clamp(40px,7vw,64px)/1 Anton,sans-serif;letter-spacing:.02em;margin:4px 0 6px;overflow-wrap:anywhere}
+.blank{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--red);margin:0 4px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;padding:14px 14px;min-height:60px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--ink);font-size:17px;font-weight:600}
+.opt:hover{border-color:var(--ink)}
+.opt kbd{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);font:400 16px Anton,sans-serif}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+.opt:disabled{cursor:default}
+.fb{min-height:28px;margin-top:14px;font-weight:800;font-size:16px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.hint{text-align:center;font-size:13px;opacity:.85;margin-top:18px}
+
+/* result */
+.res{background:var(--red);color:var(--on);padding:32px 0 40px}
+.res .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.big{font-size:clamp(40px,7vw,72px)}
+.big .num{font-size:1.25em;color:var(--yel)}
+.verdict{font-size:20px;font-weight:800;margin:12px 0 4px}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:16px 0 20px}
+.stats div{font-size:13px;opacity:.9}
+.stats b{display:block;font:400 32px/1.1 Anton,sans-serif;opacity:1}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.ghost{background:transparent;color:var(--on);border:3px solid var(--on);border-radius:12px;padding:10px 18px;min-height:48px;font-weight:800}
+.msg{min-height:22px;margin-top:12px;font-size:14px;font-weight:600}
+.copybox{width:100%;margin-top:8px;font-size:14px;padding:10px;border-radius:10px;border:2px solid #161211;background:#fff8f0;color:#161211}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;padding-top:28px;padding-bottom:8px}
+.split h3{font-size:22px;margin-bottom:12px}
+.rbar{margin-bottom:12px}
+.rbar div{display:flex;justify-content:space-between;font-size:15px;font-weight:600}
+.rbar p{height:12px;background:var(--line);border-radius:6px;margin:5px 0 0;overflow:hidden}
+.rbar p i{display:block;height:100%;background:var(--red)}
+.rev{list-style:none;margin:0;padding:0}
+.rev li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rev .w{color:var(--bad);text-decoration:line-through}
+.rev .c{color:var(--ok);font-weight:800}
+.rev em{color:var(--mute);font-style:normal;font-size:13px}
+[hidden]{display:none!important}
+
+@media(max-width:760px){
+.hero .wrap,.res .wrap,.split{grid-template-columns:minmax(0,1fr)}
+.hero{padding-top:28px}.gauge{max-width:440px}
+.rounds{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts{grid-template-columns:minmax(0,1fr)}
+.qcard{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <div class="logo"><i>B</i>英文單字復仇戰</div>
+  <button class="lnk" id="toBoard" type="button">排行榜</button>
+</div></header>
+
+<main>
+<!-- HOME -->
+<div id="home">
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1>你等於幾個 Bryan？<span>英文單字 × 文法 25 題挑戰</span></h1>
+      <p>從 TOEIC 基礎到 IELTS／TOEFL 進階，答得越對、越快，分數越高。Bryan 的成績就是 1 個 Bryan，看看你是 0.6 個還是 1.4 個。</p>
+      <form class="join" id="join">
+        <input id="name" name="nickname" maxlength="16" placeholder="輸入你的名字" autocomplete="nickname" aria-label="你的名字">
+        <button class="go" type="submit">開始挑戰</button>
+      </form>
+      <div class="err" id="nameErr"></div>
+    </div>
+    <svg class="gauge" id="g1" viewBox="0 -24 400 274" role="img" aria-label="Bryan 計量表"></svg>
+  </div></section>
+  <div class="wrap">
+    <div class="rounds" id="rounds"></div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="quiz" hidden><div class="wrap">
+  <div class="qtop"><b id="qround"></b><span><span class="num" id="qscore">0</span> 分</span></div>
+  <div class="prog" id="prog"></div>
+  <div class="qcard">
+    <div class="timer"><i id="tbar"></i></div>
+    <div class="qtag" id="qtag"></div>
+    <div id="qbody"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb"></div>
+  </div>
+  <div class="hint">可以用鍵盤 1–4 作答 · 越快答對加分越多</div>
+</div></div>
+
+<!-- RESULT -->
+<div id="result" hidden>
+  <section class="res"><div class="wrap">
+    <div>
+      <div style="font-weight:700" id="rname"></div>
+      <h1 class="big" id="rbig"></h1>
+      <div class="verdict" id="rverdict"></div>
+      <div class="stats" id="rstats"></div>
+      <div class="acts">
+        <button class="go" id="cpRes" type="button">分享成績</button>
+        <button class="ghost" id="cpLink" type="button">複製網站連結</button>
+        <button class="ghost" id="again" type="button">再玩一次</button>
+      </div>
+      <div class="msg" id="rmsg"></div>
+      <input class="copybox" id="copybox" readonly hidden aria-label="可手動複製的文字">
+    </div>
+    <svg class="gauge" id="g2" viewBox="0 -24 400 274" role="img" aria-label="你的 Bryan 指數"></svg>
+  </div></section>
+  <div class="wrap split">
+    <div><h3>各回合正確率</h3><div id="rbars"></div></div>
+    <div><h3>答錯的題目</h3><ul class="rev" id="rev"></ul></div>
+  </div>
+</div>
+
+<!-- BOARD -->
+<section class="board" id="boardSec"><div class="wrap">
+  <h2>排行榜</h2>
+  <p class="note" id="bnote">載入中…</p>
+  <table>
+    <thead><tr><th>#</th><th>名字</th><th class="r">分數</th><th class="r">Bryan</th></tr></thead>
+    <tbody id="btbody"></tbody>
+  </table>
+</div></section>
+</main>
+
+<script>
+{
+/* ======== 設定 ======== */
+let BASE = null;        // Bryan 的基準分數：由伺服器設定 BRYAN_BASE 提供
+const LINK = location.origin + '/';
+
+const R = [
+  {k:'v1', n:8, lim:12, pts:10, name:'Round 1 · TOEIC 單字', short:'TOEIC 單字', lv:30},
+  {k:'g1', n:4, lim:15, pts:10, name:'Round 2 · TOEIC 文法', short:'TOEIC 文法', lv:45},
+  {k:'v2', n:9, lim:15, pts:20, name:'Round 3 · IELTS／TOEFL 單字', short:'IELTS／TOEFL 單字', lv:80},
+  {k:'g2', n:4, lim:20, pts:20, name:'Round 4 · 進階文法', short:'進階文法', lv:90}
+];
+
+/* 每題：[題目, 正確答案, 誤答1, 誤答2, 誤答3]；選項會在出題時打亂 */
+const Q = {
+v1: [
+ ['Please submit your expense report by Friday so it can be ___ for reimbursement.','processed','hesitated','accompanied','inhabited'],
+ ['The new branch office is ___ located near the train station, which is convenient for commuters.','conveniently','reluctantly','generously','eagerly'],
+ ['All employees must attend the safety ___ on Monday morning.','orientation','ingredient','receipt','warranty'],
+ ['The shipment was delayed due to severe weather, but it is expected to ___ tomorrow.','arrive','expire','occupy','retire'],
+ ['Customers who are not satisfied may return the item for a full ___ within 30 days.','refund','revenue','reference','reminder'],
+ ['Ms. Chen was ___ to regional manager after five years with the company.','promoted','persuaded','proposed','predicted'],
+ ['Please keep the receipt as ___ of purchase.','proof','profit','proposal','priority'],
+ ['The conference room is currently ___; please use the one on the third floor.','occupied','unemployed','estimated','qualified'],
+ ['Our quarterly sales figures ___ expectations by nearly 15 percent.','exceeded','excluded','expired','extracted'],
+ ['Applicants should have at least three years of relevant ___ in marketing.','experience','experiment','expenditure','expedition'],
+ ['The manager asked us to ___ the meeting until next Tuesday.','postpone','pretend','prevent','precede'],
+ ['The company plans to ___ 50 new staff members this year.','hire','lend','attend','invest'],
+ ['The warranty ___ all repairs for two years.','covers','recovers','discovers','uncovers'],
+ ['Due to high ___, the workshop has been moved to a larger venue.','demand','defect','deposit','delay'],
+ ['Please ___ the attached file and let me know if you have any questions.','review','reside','relieve','resign'],
+ ['The hotel offers a ___ breakfast to all guests.','complimentary','confidential','comparative','considerate'],
+ ['Our office will be closed on Friday in ___ of the national holiday.','observance','obstacle','objection','occupation'],
+ ['The contract will be ___ for another year if neither party objects.','renewed','removed','reduced','refused'],
+ ['Before signing, please read the terms and ___ carefully.','conditions','conclusions','connections','convictions'],
+ ['The CEO will ___ the opening speech at the annual conference.','deliver','derive','deposit','depart']
+],
+g1: [
+ ['The report must be submitted ___ Friday at 5 p.m.','by','since','during','among'],
+ ['If the client ___ the proposal, we will begin work next week.','approves','approved','will approve','approving'],
+ ['Ms. Park is responsible ___ training all new employees.','for','to','with','of'],
+ ['The seminar was so ___ that many attendees asked for a second session.','informative','information','inform','informatively'],
+ ['Neither the manager ___ his assistant was available.','nor','or','and','but'],
+ ['The new software is easier to use ___ the previous version.','than','then','as','from'],
+ ['By the time the guests arrived, the staff ___ the hall.','had decorated','decorates','will decorate','has been decorating'],
+ ['Mr. Lee, ___ has worked here for ten years, will lead the project.','who','which','whom','whose'],
+ ['Please let me know ___ you need any further assistance.','if','unless','despite','whereas'],
+ ['The budget proposal ___ by the board next Monday.','will be reviewed','will review','reviewed','is reviewing']
+],
+v2: [
+ ['ubiquitous','present everywhere','rare and valuable','extremely loud','difficult to define'],
+ ['mitigate','make less severe','bring to light','divide evenly','make worse'],
+ ['ephemeral','lasting a very short time','widely accepted','deeply rooted','extremely thin'],
+ ['scrutinize','examine closely','ignore completely','praise publicly','summarize briefly'],
+ ['pragmatic','dealing with things in a practical way','guided by ideals rather than reality','extremely talkative','easily offended'],
+ ['corroborate','confirm with evidence','contradict','work together','gradually wear away'],
+ ['exacerbate','make a problem worse','overstate','remove completely','calm down'],
+ ['inevitable','certain to happen','impossible to measure','easy to forget','not yet decided'],
+ ['ambiguous','open to more than one interpretation','strongly ambitious','openly hostile','clearly stated'],
+ ['meticulous','showing great attention to detail','careless','extremely fast','secretive'],
+ ['alleviate','relieve pain or difficulty','raise to a higher position','accuse formally','postpone'],
+ ['proliferate','increase rapidly in number','forbid','predict','decline'],
+ ['tentative','not certain or fixed','paying close attention','extremely tense','permanent'],
+ ['conspicuous','clearly visible','suspicious','cautious','hidden'],
+ ['deteriorate','become progressively worse','decide firmly','improve steadily','prevent'],
+ ['benevolent','kind and well-meaning','cruel and harsh','easily fooled','financially wealthy'],
+ ['plausible','seemingly reasonable or believable','worthy of praise','easily bent','absurd'],
+ ['empirical','based on observation or experiment','relating to an empire','purely theoretical','emotional'],
+ ['coherent','logical and consistent','confused and disorganized','temporary','unrelated'],
+ ['discrepancy','a difference between things that should match','a careful choice','a secret meeting','a sudden decline'],
+ ['candid','frank and honest','sweet-tasting','hidden from view','carefully planned'],
+ ['paradigm','a typical model or pattern','a statement that contradicts itself','a minor detail','a written regulation'],
+ ['substantiate','provide evidence to support','substitute','weaken','understate'],
+ ['obsolete','no longer in use','very large','required','ambiguous']
+],
+g2: [
+ ['Not only ___ the deadline, but she also exceeded the targets.','did she meet','she met','she did meet','met she'],
+ ['Had I known about the traffic, I ___ earlier.','would have left','would leave','had left','will leave'],
+ ['The number of international students ___ increased significantly over the past decade.','has','have','are','were'],
+ ['Rarely ___ such a comprehensive study of urban poverty.','has the government commissioned','the government has commissioned','commissioned the government','has commissioned the government'],
+ ['___ the heavy rain, the match went ahead as planned.','Despite','Although','However','Unless'],
+ ['The professor, along with her students, ___ attending the conference.','is','are','were','have'],
+ ['Scarcely had the lecture begun ___ the fire alarm went off.','when','than','then','that'],
+ ['She suggested ___ the meeting to a later date.','moving','to move','move','moved'],
+ ['The findings, ___ were published last year, challenged earlier theories.','which','that','what','whom'],
+ ['Were the government to raise taxes, consumer spending ___ likely decline.','would','will','is','has'],
+ ['Hardly ___ the room when the phone rang.','had he entered','he had entered','did he entered','he entered'],
+ ['The more you read, the ___ you become.','more fluent','most fluent','fluent','fluently'],
+ ['___ in 1998, the company now employs over 5,000 people.','Founded','Founding','Having founded','It was founded'],
+ ['Only after the results were announced ___ how close the race had been.','did we realize','we realized','we did realize','realized we']
+]
+};
+
+/* ======== 工具 ======== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const fmtB = v => v.toFixed(2);
+const maxScore = R.reduce((s, r) => s + r.n * r.pts * 1.3, 0);
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+/* ======== 計量表 ======== */
+function gauge(svg, id) {
+  const cx = 200, cy = 215, r = 165;
+  const pt = (v, rr) => { const a = Math.PI * (1 - v / 2); return [cx + rr * Math.cos(a), cy - rr * Math.sin(a)]; };
+  const arc = (a, b, rr) => { const p = pt(a, rr), q = pt(b, rr); return `M${p[0].toFixed(1)} ${p[1].toFixed(1)} A${rr} ${rr} 0 0 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}`; };
+  const ticks = Array.from({length: 17}, (_, i) => i / 8).map(v => {
+    const big = v % 0.5 === 0, a = pt(v, r - 28), b = pt(v, r - (big ? 52 : 40));
+    return `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="#fff8f0" stroke-width="${big ? 4 : 2}" stroke-linecap="round"/>`;
+  }).join('');
+  const labels = [0, 0.5, 1, 1.5, 2].map(v => { const p = pt(v, r - 74); return `<text x="${p[0].toFixed(1)}" y="${(p[1] + 8).toFixed(1)}" text-anchor="middle" font-size="22" fill="#fff8f0">${v}</text>`; }).join('');
+  const b1 = pt(1, r + 2);
+  svg.innerHTML = `
+    <path d="${arc(0, 2, r)}" fill="none" stroke="#161211" stroke-width="34" stroke-linecap="round"/>
+    <path d="${arc(0, 1, r)}" fill="none" stroke="rgba(255,248,240,.22)" stroke-width="22"/>
+    <path d="${arc(1, 2, r)}" fill="none" stroke="#ffc933" stroke-width="22"/>
+    ${ticks}${labels}
+    <g transform="translate(${b1[0]} ${b1[1] - 34})"><rect x="-44" y="-20" width="88" height="30" rx="8" fill="#ffc933" stroke="#161211" stroke-width="3"/><text y="3" text-anchor="middle" font-size="17" fill="#161211">BRYAN</text></g>
+    <g id="${id}" style="transform-origin:${cx}px ${cy}px;transform:rotate(-90deg)">
+      <path d="M${cx - 9} ${cy} L${cx} ${cy - r + 46} L${cx + 9} ${cy} Z" fill="#fff8f0" stroke="#161211" stroke-width="3" stroke-linejoin="round"/>
+    </g>
+    <circle cx="${cx}" cy="${cy}" r="18" fill="#161211"/><circle cx="${cx}" cy="${cy}" r="7" fill="#ffc933"/>
+    <text x="${cx}" y="${cy + 30}" text-anchor="middle" font-size="15" fill="#fff8f0" opacity=".85" style="font-family:Inter,sans-serif;font-weight:700">BRYANS</text>`;
+}
+const setNeedle = (id, v) => { const n = $(id); if (n) n.style.transform = `rotate(${(Math.max(0, Math.min(2, v)) / 2) * 180 - 90}deg)`; };
+
+/* ======== 狀態 ======== */
+let S = {scr: 'home', name: '', qs: [], i: 0, ans: [], saved: false};
+let timer = 0, t0 = 0, locked = false, board = [], dbState = 'wait';
+
+function show(scr) {
+  S.scr = scr;
+  $('home').hidden = scr !== 'home';
+  $('quiz').hidden = scr !== 'quiz';
+  $('result').hidden = scr !== 'result';
+  $('boardSec').hidden = scr === 'quiz';
+  $('toBoard').hidden = scr === 'quiz';
+  scrollTo(0, 0);
+}
+
+/* ======== 出題 ======== */
+function start(name) {
+  const qs = [];
+  R.forEach((r, ri) => shuffle(Q[r.k].map((_, i) => i)).slice(0, r.n).forEach(idx => qs.push({r: ri, idx, ord: shuffle([0, 1, 2, 3])})));
+  S = {scr: 'quiz', name, qs, i: 0, ans: [], saved: false};
+  lsSet('wr_name', name);
+  show('quiz');
+  ask();
+}
+
+function ask() {
+  const q = S.qs[S.i], r = R[q.r], d = Q[r.k][q.idx];
+  locked = false;
+  $('qround').textContent = r.name;
+  $('qscore').textContent = S.ans.reduce((s, a) => s + a.p, 0);
+  $('prog').innerHTML = S.qs.map((_, i) => `<i class="${i < S.ans.length ? (S.ans[i].c ? 'ok' : 'no') : i === S.i ? 'cur' : ''}"></i>`).join('');
+  const isWord = r.k === 'v2';
+  $('qtag').textContent = `第 ${S.i + 1} / ${S.qs.length} 題 · ${isWord ? '選出最接近的意思' : '選出最適合填入空格的答案'}`;
+  $('qbody').innerHTML = isWord
+    ? `<div class="qword">${esc(d[0])}</div><p class="qtext" style="font-size:16px;color:var(--mute)">means…</p>`
+    : `<p class="qtext">${esc(d[0]).replace('___', '<span class="blank"></span>')}</p>`;
+  $('opts').innerHTML = q.ord.map((o, k) => `<button class="opt" type="button" data-o="${o}"><kbd>${k + 1}</kbd><span>${esc(d[o + 1])}</span></button>`).join('');
+  $('fb').textContent = ''; $('fb').className = 'fb';
+  t0 = performance.now();
+  cancelAnimationFrame(timer);
+  const tick = () => {
+    const left = Math.max(0, 1 - (performance.now() - t0) / (r.lim * 1000));
+    $('tbar').style.transform = `scaleX(${left})`;
+    if (left <= 0) answer(-1); else timer = requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function answer(o) {
+  if (locked || S.scr !== 'quiz') return;
+  locked = true;
+  cancelAnimationFrame(timer);
+  const q = S.qs[S.i], r = R[q.r];
+  const ms = Math.min(r.lim * 1000, performance.now() - t0);
+  const c = o === 0;
+  const p = c ? Math.round(r.pts * (1 + 0.3 * Math.max(0, 1 - ms / (r.lim * 1000)))) : 0;
+  S.ans.push({c, o, ms: Math.round(ms), p});
+  document.querySelectorAll('.opt').forEach(b => {
+    b.disabled = true;
+    const v = +b.dataset.o;
+    if (v === 0) b.classList.add('ok'); else if (v === o) b.classList.add('no');
+  });
+  const fb = $('fb');
+  fb.className = 'fb ' + (c ? 'ok' : 'no');
+  fb.textContent = c ? `答對！+${p}` : (o < 0 ? '時間到！' : '答錯了');
+  $('qscore').textContent = S.ans.reduce((s, a) => s + a.p, 0);
+  setTimeout(() => { S.i++; if (S.i >= S.qs.length) finish(); else ask(); }, c ? 650 : 1300);
+}
+
+/* ======== 結果 ======== */
+const totals = () => ({
+  score: S.ans.reduce((s, a) => s + a.p, 0),
+  correct: S.ans.filter(a => a.c).length,
+  sec: Math.round(S.ans.reduce((s, a) => s + a.ms, 0) / 1000)
+});
+
+function finish() {
+  show('result');
+  renderResult();
+  if (!S.saved) save();
+}
+
+function verdict(b) {
+  if (b >= 1.5) return '壓倒性復仇，Bryan 已經不是對手';
+  if (b >= 1.1) return '復仇成功，你贏過 Bryan 了';
+  if (b >= 0.95) return '勢均力敵，跟 Bryan 不分上下';
+  if (b >= 0.7) return '差一點，Bryan 這次還是贏了';
+  return 'Bryan 完勝，再來一次吧';
+}
+
+function renderResult() {
+  const t = totals();
+  $('rname').textContent = S.name + ' 的成績';
+  if (BASE) {
+    const b = t.score / BASE;
+    $('rbig').innerHTML = `你 = <span class="num">${fmtB(b)}</span> 個 Bryan`;
+    $('rverdict').textContent = verdict(b);
+    requestAnimationFrame(() => setNeedle('rneedle', b));
+  } else {
+    $('rbig').innerHTML = `<span class="num">${t.score}</span> 分`;
+    $('rverdict').textContent = 'Bryan 基準校正中：這次的分數就是基準候選';
+    requestAnimationFrame(() => setNeedle('rneedle', 1));
+  }
+  $('rstats').innerHTML = [
+    ['分數', `${t.score} / ${Math.round(maxScore)}`],
+    ['答對', `${t.correct} / ${S.qs.length}`],
+    ['用時', `${t.sec} 秒`]
+  ].map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join('');
+  $('rbars').innerHTML = R.map((r, ri) => {
+    const a = S.ans.filter((_, i) => S.qs[i].r === ri), ok = a.filter(x => x.c).length, pct = a.length ? Math.round(ok / a.length * 100) : 0;
+    return `<div class="rbar"><div><span>${r.short}</span><span>${ok} / ${a.length}</span></div><p><i style="width:${pct}%"></i></p></div>`;
+  }).join('');
+  const wrong = S.ans.map((a, i) => ({a, q: S.qs[i]})).filter(x => !x.a.c);
+  $('rev').innerHTML = wrong.length ? wrong.map(({a, q}) => {
+    const r = R[q.r], d = Q[r.k][q.idx];
+    const mine = a.o < 0 ? '（時間到）' : `<span class="w">${esc(d[a.o + 1])}</span>`;
+    return `<li><em>${r.short}</em><br>${r.k === 'v2' ? `<b>${esc(d[0])}</b>` : esc(d[0])}<br>${mine} → <span class="c">${esc(d[1])}</span></li>`;
+  }).join('') : '<li>全對！完美。</li>';
+}
+
+function shareText() {
+  const t = totals();
+  const head = BASE ? `我在「英文單字復仇戰」拿到 ${t.score} 分，等於 ${fmtB(t.score / BASE)} 個 Bryan！` : `我在「英文單字復仇戰」拿到 ${t.score} 分！`;
+  return head + `（答對 ${t.correct}/${S.qs.length}）你能贏過 Bryan 嗎？` + (LINK ? ' ' + LINK : '');
+}
+
+async function copy(text, okMsg) {
+  const m = $('rmsg'), box = $('copybox');
+  try { await navigator.clipboard.writeText(text); m.textContent = okMsg; box.hidden = true; }
+  catch (e) { box.hidden = false; box.value = text; box.select(); m.textContent = '無法自動複製，請手動複製下面的文字'; }
+}
+
+/* ======== 排行榜（共用資料庫） ======== */
+async function save() {
+  S.saved = true;
+  const t = totals();
+  const best = lsGet('wr_best') || {};
+  if (!best[S.name] || t.score > best[S.name]) { best[S.name] = t.score; lsSet('wr_best', best); }
+  try {
+    const r = await fetch('/api/scores', {method: 'POST', headers: {'content-type': 'application/json'},
+      body: JSON.stringify({name: S.name, score: t.score, correct: t.correct, total: S.qs.length, sec: t.sec})});
+    if (!r.ok) throw new Error(r.status);
+    $('rmsg').textContent = '成績已登上排行榜';
+    load();
+  } catch (e) {
+    $('rmsg').textContent = '成績上傳失敗，只存在這台裝置上';
+    renderBoard();
+  }
+}
+
+function renderBoard() {
+  const me = (S.name || lsGet('wr_name') || '').toLowerCase();
+  const by = new Map();
+  for (const r of board) {
+    const n = typeof r.name === 'string' ? r.name.trim().slice(0, 16) : '';
+    const s = Number(r.score);
+    if (!n || !isFinite(s) || s < 0 || s > maxScore + 1) continue;
+    const k = n.toLowerCase();
+    if (!by.has(k) || by.get(k).score < s) by.set(k, {name: n, score: s});
+  }
+  if (dbState !== 'ok') {
+    const best = lsGet('wr_best') || {};
+    for (const [n, s] of Object.entries(best)) { const k = n.toLowerCase(); if (!by.has(k) || by.get(k).score < s) by.set(k, {name: n, score: s}); }
+  }
+  const rows = [...by.values()].sort((a, b) => b.score - a.score).slice(0, 30);
+  const top = rows.length ? rows[0].score : 1;
+  $('btbody').innerHTML = rows.length ? rows.map((r, i) => {
+    const b = BASE ? r.score / BASE : null;
+    const isBase = BASE && r.name.toLowerCase() === 'bryan';
+    return `<tr class="${r.name.toLowerCase() === me ? 'me' : ''}${isBase ? ' base' : ''}"><td class="rk">${i + 1}</td><td>${esc(r.name)}</td><td class="r num">${r.score}</td><td class="r"><span class="bb"><i style="width:${Math.round(r.score / top * 60)}px"></i><span class="num">${b ? fmtB(b) : '—'}</span></span></td></tr>`;
+  }).join('') : '<tr><td colspan="4" style="color:var(--mute)">還沒有人挑戰，搶第一個吧！</td></tr>';
+  $('bnote').textContent = dbState === 'ok' ? '每人取最高分 · 每 30 秒更新' + (BASE ? ` · 1 Bryan = ${BASE} 分` : ' · Bryan 基準校正中')
+    : dbState === 'wait' ? '連線中…' : '排行榜目前無法連線，以下只顯示這台裝置上的成績';
+}
+
+async function load() {
+  try {
+    const r = await fetch('/api/scores', {cache: 'no-store'});
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    board = Array.isArray(d.rows) ? d.rows : [];
+    const nb = Number(d.base) > 0 ? Number(d.base) : null;
+    const changed = nb !== BASE;
+    BASE = nb;
+    dbState = 'ok';
+    if (changed && S.scr === 'result') renderResult();
+  } catch (e) {
+    if (dbState !== 'ok') dbState = 'off';
+  }
+  renderBoard();
+}
+
+/* ======== 事件 ======== */
+$('join').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('name').value.trim().replace(/\s+/g, ' ');
+  if (!n) { $('nameErr').textContent = '請先輸入名字'; $('name').focus(); return; }
+  $('nameErr').textContent = '';
+  start(n.slice(0, 16));
+});
+$('opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b && !b.disabled) answer(+b.dataset.o); });
+addEventListener('keydown', e => {
+  if (S.scr !== 'quiz' || locked) return;
+  const k = '1234'.indexOf(e.key);
+  if (k >= 0) { const b = $('opts').children[k]; if (b) answer(+b.dataset.o); }
+});
+$('again').addEventListener('click', () => start(S.name));
+$('cpRes').addEventListener('click', async () => {
+  const text = shareText();
+  if (navigator.share) {
+    try { await navigator.share({text}); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  copy(text, '成績已複製，貼給朋友吧！');
+});
+$('cpLink').addEventListener('click', () => copy(LINK, '網站連結已複製'));
+$('toBoard').addEventListener('click', () => $('boardSec').scrollIntoView({behavior: 'smooth'}));
+
+/* ======== 啟動 ======== */
+gauge($('g1'), 'needle');
+gauge($('g2'), 'rneedle');
+$('rounds').innerHTML = R.map(r => `<div class="rd"><b>${r.short}</b><small>${r.n} 題 · 每題 ${r.lim} 秒 · ${r.pts} 分起</small><div class="lv"><i style="width:${r.lv}%"></i></div></div>`).join('');
+let wob = 0;
+const idle = () => { if (S.scr === 'home') setNeedle('needle', 1 + Math.sin(wob += 1) * 0.35); };
+setTimeout(idle, 300);
+const idleT = setInterval(idle, 1600);
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) clearInterval(idleT);
+
+function boot() {
+  const nm = lsGet('wr_name');
+  if (nm) $('name').value = nm;
+  show('home');
+  renderBoard();
+}
+boot({});
+load();
+setInterval(() => { if (S.scr !== 'quiz' && !document.hidden) load(); }, 30000);
+}
+</script>
+</body>
+</html>
